@@ -41,6 +41,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "python3 -I \"$HOME/.config/romira-s-config/ai-config/hooks/ja-response-guard/hook.py\"",
+            "timeout": 10,
+            "type": "command"
+          }
+        ]
+      }
     ]
   },
   "model": "sonnet",
