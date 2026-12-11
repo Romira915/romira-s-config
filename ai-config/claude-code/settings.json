@@ -36,7 +36,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$HOME/.claude/hooks/herdr-tab-title.py\" claude",
+            "command": "python3 \"$HOME/.claude/hooks/herdr-tab-title.py\" claude || true",
             "timeout": 30
           }
         ]
