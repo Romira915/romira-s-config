@@ -1,6 +1,6 @@
 # Windows 専用の herdr 設定。%APPDATA%\herdr\config.toml からシンボリックリンクで参照する。
 # Windows の herdr は ~/.config/herdr/config.toml を読まず %APPDATA%\herdr\config.toml を読む。
-# 共有の herdr/config.toml との差分は [update] と [terminal] の default_shell / shell_mode のみ。
+# 共有の herdr/config.toml との差分は [update]、[terminal] の default_shell / shell_mode、[[keys.command]] の thumbs / fish popup / lazygit popup の command のみ。
 # 共有側のキー設定などを変えたら、こちらにも反映する。
 onboarding = false
 
@@ -79,14 +79,14 @@ copy_mode        = "prefix+["          # tmux: prefix+[（デフォルト）
 [[keys.command]]
 key         = "prefix+space"
 type        = "pane"
-command     = "~/.config/romira-s-config/herdr/scripts/thumbs-copy.sh"
+command     = 'C:\Users\romira\.config\romira-s-config\herdr\scripts\thumbs-copy.cmd'
 description = "thumbs: 画面上のトークンをヒント選択してコピー"
 
 # --- popup: 汎用シェル（タブレイアウトを変えずに一時ターミナルを開く） ---
 [[keys.command]]
 key         = "prefix+enter"
 type        = "popup"
-command     = "fish"
+command     = 'C:\Users\romira\.config\romira-s-config\herdr\scripts\fish-popup.cmd'
 width       = "95%"
 height      = "90%"
 description = "popup: 汎用シェルを開く"
@@ -95,7 +95,7 @@ description = "popup: 汎用シェルを開く"
 [[keys.command]]
 key         = "prefix+alt+g"
 type        = "popup"
-command     = "lazygit"
+command     = 'C:\Users\romira\.config\romira-s-config\herdr\scripts\lazygit-popup.cmd'
 width       = "95%"
 height      = "90%"
 description = "popup: lazygitを開く"
