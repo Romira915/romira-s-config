@@ -11,5 +11,5 @@ if [ -z "$default_branch" ]; then
     default_branch="origin/$default_branch_name"
 fi
 
-revdiff "$default_branch" -o /tmp/revdiff-review.md &&
+revdiff "$default_branch" --untracked -o /tmp/revdiff-review.md &&
     pbcopy < /tmp/revdiff-review.md
