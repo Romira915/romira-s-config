@@ -1,7 +1,7 @@
 ---
 name: pr
-description: PR依頼時に必要なら作業ブランチを作成し、対象変更だけをコミットして `gh pr create --assignee @me` まで実行する。Jira チケットがある場合は issue key をタイトルの prefix にする。QA確認事項の文書化は pr-qa-doc を使う。
-allowed-tools: Read, Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git switch:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git pull:*), Bash(git branch:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(gh pr merge:*), Bash(gh repo view:*), Bash(git check-ignore:*)
+description: PR依頼時に必要なら作業ブランチを作成し、対象変更だけをコミットして `gh pr create --assignee @me` で作成後、CIの成功まで確認する。Jira チケットがある場合は issue key をタイトルの prefix にする。QA確認事項の文書化は pr-qa-doc を使う。
+allowed-tools: Read, Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git switch:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git pull:*), Bash(git branch:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh run view:*), Bash(gh run list:*), Bash(gh pr merge:*), Bash(gh repo view:*), Bash(git check-ignore:*)
 ---
 
 # PR作成スキル
@@ -38,7 +38,12 @@ allowed-tools: Read, Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash
    - Jira issue key を特定できない場合は推測せず、prefix を付けない
    - Jira issue key を `[]` で囲まない。issue key の直後はコロンと半角スペースを1つ入れる
    - 対象の Jira チケットがある場合は、PR 本文の先頭に `## JIRA` とチケット URL を記載
-5. 作成後、PRのURLを表示
+5. 作成後、PRのURLを共有し、下記のCI確認を行う。
+
+## CI確認
+
+- 共通指示の完了条件に従い、各PRの `gh pr view --json headRefOid,statusCheckRollup` で対象コミットとチェックを確認する。登録直後に空の場合はワークフローの起動条件と実行状況を確認する。
+- `gh pr checks --watch` で完了を待つ。失敗時は `gh run view <run-id> --log-failed` などで原因を確認する。修正をpushしたら新しいコミットで確認をやり直す。終了時に先頭コミットと結果を再取得し、古い実行の成功を誤って報告しない。
 
 ## PR本文フォーマット
 

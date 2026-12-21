@@ -28,6 +28,7 @@ allowed-tools: Read, Grep, Bash(test:*), Bash(find:*), Bash(git status:*), Bash(
 2. ステージ内容を `git diff --cached` で確認する。
 3. Why（なぜ変更するか）を含む簡潔な日本語コミットメッセージで commit する。
 4. 現在のブランチへ通常の `git push` を実行する。
+   - pushで既存PRを更新した場合は、pr スキルの「CI確認」に従う。
 5. non-fast-forward などで拒否された場合は force push せず、merge / rebase が必要であることを報告する。ユーザーの明示指示がある場合だけ履歴統合を行う。
 
 ## 注意事項
