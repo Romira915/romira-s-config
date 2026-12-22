@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## リポジトリ概要
 
-個人の環境設定ファイル（dotfiles）を管理するリポジトリ。macOS、Linux(Ubuntu/WSL)、Windowsの各環境向けのセットアップスクリプトと設定ファイルを集約している。
+個人の環境設定ファイル（dotfiles）を管理するリポジトリ。macOS、Linux(Ubuntu/WSL)、Windowsの各環境向けの設定ファイルを集約している。
 
 ## アーキテクチャ
 
@@ -34,13 +34,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 環境セットアップの流れ
 
-プロビジョニングは全 OS で Ansible (`romira-arcadia-ops/ansible/`) に集約済み。レガシーな setup スクリプト（`Mac/mac_setup.sh`、`Ubuntu/ubuntu_setup.sh`、`homebrew/homebrew_cask.sh` 等）は削除済み。
+プロビジョニングは全 OS で Ansible (`romira-arcadia-ops/ansible/`) が行う。このリポジトリに setup スクリプトはない。
 
 1. **Mac**: `ansible-playbook develop_macOS.yml`（Homebrew + Cask、シンボリックリンク、各種ツール）
 2. **Ubuntu/WSL**: `ansible-playbook develop_ubuntu.yml`
 3. **Windows**: `ansible-playbook develop_windows.yml`（Scoop、シンボリックリンク等）
 
-このリポジトリ自体に残っている OS 固有のリソースは設定ファイルのみ:
+このリポジトリにある OS 固有のリソースは設定ファイルのみ:
 - `macos/export_*.sh`: macOS の `defaults` コマンドエクスポート/復元スクリプト
 - `Ubuntu/wsl.conf`: WSL 内 Ubuntu の `/etc/wsl.conf` ソース
 - `wsl2/.wslconfig`: Windows ホスト側の WSL2 設定
@@ -48,7 +48,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### 主要ツールチェーン
 
 Homebrewパッケージリストは Ansible (`romira-arcadia-ops/ansible/roles/brew/defaults/main.yml`) で一元管理。
-- バージョンマネージャ: `mise`（旧 Volta から移行済み）
+- バージョンマネージャ: `mise`
 - Rust製ツール: zoxide, bat, ripgrep, fd, eza, git-delta, sk (skim), bottom, mcfly, sd, dust
 - 開発ツール: ghq + sk でリポジトリ管理、gh (GitHub CLI)、starship (プロンプト)
 

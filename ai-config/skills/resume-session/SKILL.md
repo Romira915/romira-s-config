@@ -1,6 +1,6 @@
 ---
 name: resume-session
-description: MEMORY.md と git 状態から前回の続きを復元しユーザーに報告する。新セッション開始時や /clear 直後の作業再開に使う。
+description: 保存済みのセッション状況と git 状態から前回の続きを復元しユーザーに報告する。新セッション開始時や /clear 直後の作業再開に使う。
 ---
 
 # Resume Session
@@ -9,8 +9,9 @@ description: MEMORY.md と git 状態から前回の続きを復元しユーザ�
 
 前回のセッションの続きから作業を再開するために、現在の状況を把握・報告する。
 
-1. メモリファイル (`MEMORY.md`) を読み、プロジェクトの状況を把握する
-   - 詳細ファイルへのリンクがあれば必要に応じて読む
+1. メモリの索引 (`MEMORY.md`) と、そこからリンクされた `session-state.md` を読み、プロジェクトの状況を把握する
+   - 引き継ぎドキュメント（`sessions/`）など他のリンクは必要に応じて読む
+   - `session-state.md` がなければ、`MEMORY.md` に書かれている作業状況を使う
 2. 現在のgit状態を確認する
    - `git branch` で現在のブランチ
    - `git status` で未コミットの変更

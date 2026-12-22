@@ -113,7 +113,7 @@ agent-browser --session-name browse-<X> snapshot -i   # 再取得必須
 ### Step 4: 成果物提示
 
 1. パス一覧を提示（`.browse-output/<タスク名>/*.png` 等）
-2. 判明した要点を 3〜5 行で要約
+2. 依頼への答えと、その根拠になった確認内容を伝える
 3. 追加操作が必要ならユーザー確認
 
 ## 注意事項

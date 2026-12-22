@@ -2,7 +2,7 @@
 
 ## スクショに URL バーを含める
 
-Playwright の `browser_take_screenshot` はページビューポートしか撮らないので「どの URL での挙動か」が画像に残らない。優先度順に 3 通り。
+Playwright の `browser_take_screenshot` はページビューポートしか撮らないので「どの URL での挙動か」が画像に残らない。優先度順に 2 通り。DOM を改変して URL を表示させる方法は、偽の証跡になるため使わない。
 
 ### 方法 1: macOS `screencapture -l <windowID>` (推奨・headed 時)
 
@@ -35,7 +35,7 @@ screencapture -l 31326 -x "/path/to/output.png"
 ```
 
 前提:
-- Playwright MCP が headed (今は npx 起動でデフォルト headed)
+- Playwright MCP が headed で起動している（起動設定によって headless になるため、手順 1 でウィンドウ ID を取得できることを確認する）
 - ターミナルに「画面収録」権限が付与されている
 - Chrome の前に他ウィンドウが被ると失敗する
 
@@ -51,23 +51,7 @@ Playwright MCP は Chrome を `--no-sandbox` で起動するため、ウィン�
 
 判断を急がない: 「2 回目の navigate で勝手に消えた」ように見えても、実はユーザーが裏で X クリックしてくれていることがある。自分の対策で消えたと早合点しない。
 
-### 方法 2: DOM に URL overlay を挿入
-
-headless 環境や `screencapture` が使えない場合のフォールバック。撮影前に DOM 上部へ overlay を挿入し、撮影後に削除する。
-
-```js
-const bar = document.createElement('div');
-bar.id = '__url_overlay';
-bar.textContent = location.href;
-bar.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#fff;border-bottom:2px solid #333;padding:8px 12px;font-family:monospace;font-size:14px;z-index:2147483647;color:#000;';
-document.body.appendChild(bar);
-```
-
-```js
-document.getElementById('__url_overlay')?.remove();
-```
-
-### 方法 3: ファイル名・Markdown 並記
+### 方法 2: ファイル名・Markdown 並記
 
 `<JIRA-KEY>-NNNN-Cx-NN-<path-slug>.png`（`<JIRA-KEY>` は personal.md の projectKey）のように path をファイル名に込めつつ、Markdown で `URL: \`https://...\`` を画像直上に書く。視認性は最弱だが手間ゼロ。
 

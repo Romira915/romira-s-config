@@ -15,7 +15,9 @@ agent:
   task_completion_guidance: true
   parallel_tool_call_guidance: true
   environment_probe: true
-  environment_hint: ''
+  environment_hint: >-
+    MCPにない操作に使う既存CLIを探すときは、PATHに加えて `HERMES_HOME/bin` とMCPサーバーの起動設定を確認し、見つかったCLIは絶対パスで使う。
+    例：Calendar MCPが読み取り専用でも、Terminalが有効でGog CLIが使えるなら `gog calendar create` を使う。
   coding_context: auto
   verify_on_stop: false
   gateway_timeout_warning: 900
