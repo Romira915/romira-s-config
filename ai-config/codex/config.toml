@@ -93,6 +93,7 @@ status_line = [
     "total-input-tokens",
     "total-output-tokens",
 ]
+terminal_title = ["activity", "thread-name", "project-name", "thread-id"]
 session_picker_view = "dense"
 
 [marketplaces.claude-plugins-official]

@@ -13,6 +13,9 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from herdr_pane import codex_pane, current_pane, run_command
+
 MAX_TASK_LENGTH = 12_000
 MAX_TITLE_LENGTH = 32
 SUMMARY_TIMEOUT_SECONDS = 20
@@ -33,27 +36,6 @@ HERDR_CONTEXT_VARIABLES = (
     "HERDR_WORKSPACE_ID",
     "HERDR_SOCKET_PATH",
 )
-
-
-def run_command(
-    arguments: list[str],
-    *,
-    input_text: Optional[str] = None,
-    timeout: int,
-    cwd: Optional[str] = None,
-    env: Optional[dict[str, str]] = None,
-) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        arguments,
-        input=input_text,
-        text=True,
-        capture_output=True,
-        timeout=timeout,
-        cwd=cwd,
-        env=env,
-        shell=False,
-        check=False,
-    )
 
 
 def summarizer_environment() -> dict[str, str]:
@@ -185,34 +167,14 @@ def tab_list() -> Optional[list[dict[str, Any]]]:
     return [tab for tab in tabs if isinstance(tab, dict)]
 
 
-def current_pane() -> Optional[dict[str, Any]]:
-    executable = shutil.which("herdr")
-    if executable is None:
-        return None
+def claude_pane(session_id: str) -> Optional[dict[str, Any]]:
+    return current_pane()
 
-    try:
-        result = run_command(
-            [executable, "pane", "current", "--current"],
-            timeout=5,
-        )
-        payload = json.loads(result.stdout)
-    except (OSError, subprocess.SubprocessError, json.JSONDecodeError, UnicodeDecodeError):
-        return None
 
-    if result.returncode != 0 or not isinstance(payload, dict):
-        return None
-    result_payload = payload.get("result")
-    if not isinstance(result_payload, dict):
-        return None
-    pane = result_payload.get("pane")
-    if not isinstance(pane, dict):
-        return None
-    if not all(
-        isinstance(pane.get(field), str) and pane[field]
-        for field in ("pane_id", "tab_id", "workspace_id")
-    ):
-        return None
-    return pane
+PANE_LOCATORS = {
+    "claude": claude_pane,
+    "codex": codex_pane,
+}
 
 
 def is_default_label(
@@ -318,7 +280,8 @@ def handle_event(agent: str, event: dict[str, Any]) -> None:
     if not isinstance(prompt, str) or not prompt.strip():
         return
 
-    pane_before = current_pane()
+    locate_pane = PANE_LOCATORS[agent]
+    pane_before = locate_pane(session_id)
     if pane_before is None:
         return
     tab_id = pane_before["tab_id"]
@@ -375,7 +338,7 @@ def handle_event(agent: str, event: dict[str, Any]) -> None:
         if title is None:
             return
 
-        pane_after = current_pane()
+        pane_after = locate_pane(session_id)
         if (
             pane_after is None
             or pane_after.get("pane_id") != pane_before["pane_id"]
@@ -398,7 +361,7 @@ def handle_event(agent: str, event: dict[str, Any]) -> None:
         ):
             return
 
-        pane_before_rename = current_pane()
+        pane_before_rename = locate_pane(session_id)
         if (
             pane_before_rename is None
             or pane_before_rename.get("pane_id") != pane_before["pane_id"]

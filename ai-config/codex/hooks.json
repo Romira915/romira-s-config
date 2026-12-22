@@ -52,7 +52,7 @@
       {
         "hooks": [
           {
-            "command": "bash -lc 'if [ -f ~/.codex/herdr-agent-state.sh ]; then sh ~/.codex/herdr-agent-state.sh session; fi'",
+            "command": "python3 \"$HOME/.codex/hooks/herdr-codex-session.py\"",
             "timeout": 10,
             "type": "command"
           }
