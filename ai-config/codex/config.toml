@@ -103,10 +103,6 @@ source = "https://github.com/anthropics/claude-plugins-official.git"
 hooks = true
 js_repl = false
 
-[mcp_servers.codex]
-command = "codex"
-args = ["mcp-server"]
-
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 enabled = false
