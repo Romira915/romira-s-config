@@ -9,8 +9,9 @@ allowed-tools:
   - Bash(mv:*)
   - Bash(which:*)
   - Bash(file:*)
-  - mcp__claude_ai_Atlassian_Rovo__getJiraIssue
-  - mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql
+  - mcp__claude_ai_Atlassian_MCP__getJiraIssue
+  - mcp__claude_ai_Atlassian_MCP__listJiraIssueComments
+  - mcp__claude_ai_Atlassian_MCP__searchJiraIssuesUsingJql
 ---
 
 # STG マニュアルテスト実行スキル
@@ -25,7 +26,7 @@ Jira チケットの仕様からテストケースを設計し、STG 環境の�
 
 ## 引数
 
-- `$ARGUMENTS` に Jira チケットキーまたは URL（例: `PTA-1290`）を指定。省略時はユーザーに確認。
+- `$ARGUMENTS` に Jira チケットキーまたは URL（例: `<projectKey>-NNNN`）を指定。省略時はユーザーに確認。
 
 ## 参照ファイル
 
@@ -50,7 +51,7 @@ Jira チケットの仕様からテストケースを設計し、STG 環境の�
 
 ### Step 1: テストケース設計
 
-1. Jira チケットの**説明・コメント・添付資料**を読み込む（Jira MCP が使える場合は `getJiraIssue` を使う）
+1. Jira チケットの**説明・コメント・添付資料**を読み込む（Jira MCP が使える場合は、説明は `getJiraIssue`、コメントは `listJiraIssueComments` で取得する）
 2. 仕様から以下を抽出する：
    - **テスト対象の操作**（API 呼び出し、画面操作、バッチ実行 等）
    - **パターン分類**（正常系・異常系、パラメータの組み合わせ）

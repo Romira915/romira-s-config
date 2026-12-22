@@ -1,7 +1,7 @@
 ---
 name: release-calendar
 description: service-release カレンダーにリリース予定イベントを登録・追記する。PR のリリース日時を共有カレンダーに載せたいときに使う。
-allowed-tools: Bash(gh pr view:*), Bash(gh search prs:*), mcp__claude_ai_Atlassian_Rovo__getJiraIssue, mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql, mcp__claude_ai_Google_Calendar__list_calendars, mcp__claude_ai_Google_Calendar__list_events, mcp__claude_ai_Google_Calendar__get_event, mcp__claude_ai_Google_Calendar__create_event, mcp__claude_ai_Google_Calendar__update_event, AskUserQuestion
+allowed-tools: Bash(gh pr view:*), Bash(gh search prs:*), mcp__claude_ai_Atlassian_MCP__getJiraIssue, mcp__claude_ai_Atlassian_MCP__searchJiraIssuesUsingJql, mcp__claude_ai_Google_Calendar__list_calendars, mcp__claude_ai_Google_Calendar__list_events, mcp__claude_ai_Google_Calendar__get_event, mcp__claude_ai_Google_Calendar__create_event, mcp__claude_ai_Google_Calendar__update_event, AskUserQuestion
 ---
 
 # release-calendar — service-release カレンダー登録スキル
@@ -104,4 +104,4 @@ service-release カレンダーは複数チームがリリース予定を共有�
 - 日時が曖昧な場合（「明日の午後」等）は具体的な日時を確認
 - ツールの生 JSON はそのまま貼らず、必要な情報だけ整形して提示
 - 書き込み操作（`create_event` / `update_event`）は必ず作成・更新内容をユーザーに提示して確認後に本実行
-- リリース待ちチケットを Jira から探す場合は `mcp__claude_ai_Atlassian_Rovo__searchJiraIssuesUsingJql` で `status = "リリース待ち" AND assignee = currentUser()` を照会する（Vault のロードマップ等ドキュメントを真実源にしない）
+- リリース待ちチケットを Jira から探す場合は `mcp__claude_ai_Atlassian_MCP__searchJiraIssuesUsingJql` で `status = "リリース待ち" AND assignee = currentUser()` を照会する（Vault のロードマップ等ドキュメントを真実源にしない）
