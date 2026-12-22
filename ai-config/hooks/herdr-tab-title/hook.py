@@ -79,6 +79,9 @@ def summarize_with_claude(task: str) -> Optional[str]:
     command = [
         executable,
         "-p",
+        "--safe-mode",
+        "--model",
+        "haiku",
         "--tools",
         "",
         "--no-session-persistence",
@@ -106,6 +109,9 @@ def summarize_with_codex(task: str) -> Optional[str]:
     command = [
         executable,
         "exec",
+        "--ignore-user-config",
+        "--model",
+        "gpt-6-luna",
         "--ephemeral",
         "--skip-git-repo-check",
         "--sandbox",
@@ -353,6 +359,14 @@ def handle_event(agent: str, event: dict[str, Any]) -> None:
         previous_state = read_state(state_path)
         if previous_state is not None and previous_state.get("session_id") == session_id:
             return
+
+        write_state(
+            state_path,
+            {
+                "session_id": session_id,
+                "title": previous_title if isinstance(previous_title, str) else "",
+            },
+        )
 
         output = SUMMARIZERS[agent](prompt.strip())
         if output is None:

@@ -7,7 +7,7 @@ Claude Code と Codex の UserPromptSubmit Hook から共通の hook.py を呼�
 - Herdr のペイン内で動作しているときだけ実行します。
 - 起動時の `HERDR_TAB_ID` はペインを移動しても更新されないため、Hook 実行時に Herdr へ現在のペイン情報を問い合わせ、対象タブを特定します。タイトル生成中にペインが別のタブへ移動した場合は rename を中止します。
 - 最初の依頼を、そのセッションで使っている Claude Code または Codex CLI に渡し、依頼の言語で短いタイトルを生成します。
-- タイトル生成用に追加のモデル呼び出しがセッションごとに一度発生します。Claude Code ではツール無効、Codex では読み取り専用で実行します。
+- タイトル生成用に追加のモデル呼び出しがセッションごとに一度発生します。Claude Code では `--safe-mode`（CLAUDE.md・スキル・プラグイン・Hook・MCP を読み込まない）と Haiku を指定してツール無効、Codex では `--ignore-user-config`（`config.toml` を読み込まない）と `gpt-6-luna` を指定して読み取り専用で実行します。
 - Herdr が付けた連番ラベル、またはこの Hook が以前に付けたラベルだけを変更します。手動で付けた別名は保持します。
 - Herdr CLI や生成 CLI が使えない場合、JSON を読めない場合、タイトルを生成できない場合は何も変更せず終了します。
 
